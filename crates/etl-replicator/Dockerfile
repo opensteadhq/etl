@@ -77,6 +77,8 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
 FROM gcr.io/distroless/cc-debian13:nonroot
 WORKDIR /app
 
+ARG ENABLE_EGRESS="false"
+LABEL tech.openstead.etl.egress=${ENABLE_EGRESS}
 USER nonroot:nonroot
 
 # jemalloc configuration is compiled into the binary (see main.rs).
