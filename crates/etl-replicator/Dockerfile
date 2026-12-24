@@ -79,6 +79,7 @@ WORKDIR /app
 
 ARG ENABLE_EGRESS="false"
 LABEL tech.openstead.etl.egress=${ENABLE_EGRESS}
+LABEL tech.openstead.etl.destinations="clickhouse,big_query,snowflake,ducklake"
 USER nonroot:nonroot
 
 # jemalloc configuration is compiled into the binary (see main.rs).
